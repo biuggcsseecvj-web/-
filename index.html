@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إمبراطورية المتفوقين 2026 | الإصدار الأسطوري + قائمة المهام</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* [1] CSS VARIABLES - نظام الألوان المركزي */
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --bg-dark: #05070a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --gold: #ffcf40;
+            --text-color: #f1f5f9;
+            --sidebar-w: 280px;
+            --neon-shadow: 0 0 15px var(--primary);
+        }
+
+        /* [2] GLOBAL RESET */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box; outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 14px;
+        }
+
+        /* [3] WELCOME SCREEN */
+        #welcome-gateway {
+            position: fixed; inset: 0; background: #000; z-index: 10000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: 1s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        .prophet-icon {
+            font-family: 'Amiri'; font-size: clamp(6rem, 15vw, 9rem);
+            color: var(--gold); text-shadow: 0 0 30px var(--gold);
+            cursor: pointer; animation: breathe 3s infinite alternate;
+        }
+
+        @keyframes breathe {
+            from { transform: scale(0.95); opacity: 0.6; }
+            to { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* [4] SIDEBAR */
+        .sidebar {
+            position: fixed; top: 0; right: calc(var(--sidebar-w) * -1);
+            width: var(--sidebar-w); height: 100vh;
+            background: rgba(10, 15, 25, 0.98); backdrop-filter: blur(20px);
+            z-index: 2000; transition: 0.5s cubic-bezier(0.8, 0, 0.2, 1);
+            padding: 60px 20px; border-left: 1px solid rgba(0, 210, 255, 0.2);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            display: flex; flex-direction: column;
+        }
+
+        .sidebar.open { right: 0; }
+
+        .menu-toggle {
+            position: fixed; top: 20px; right: 20px; z-index: 3000;
+            cursor: pointer; display: flex; flex-direction: column; gap: 6px;
+            background: var(--primary); padding: 12px; border-radius: 12px;
+            box-shadow: var(--neon-shadow);
+        }
+
+        .bar { width: 25px; height: 3px; background: #000; border-radius: 2px; transition: 0.3s; }
+
+        /* [5] MAIN CONTENT */
+        .main-content {
+            padding: 80px 20px 40px; max-width: 1200px; margin: auto; transition: 0.5s;
+        }
+
+        .glass-card {
+            background: var(--card-bg); border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 25px; padding: 25px; margin-bottom: 30px;
+            backdrop-filter: blur(10px); animation: slideUp 0.8s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* [6] PINTEREST GRID */
+        .pin-container {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;
+        }
+
+        .pin-card {
+            background: #fff; color: #111; padding: 25px; border-radius: 20px;
+            font-weight: 700; transition: 0.4s; border-bottom: 6px solid var(--primary);
+            position: relative; overflow: hidden;
+        }
+
+        .pin-card:nth-child(even) { background: var(--primary); color: #000; }
+        .pin-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0, 210, 255, 0.3); }
+
+        /* [7] POMODORO TIMER */
+        .timer-display {
+            font-size: clamp(3rem, 15vw, 6rem); font-weight: 900; text-align: center;
+            color: var(--primary); text-shadow: var(--neon-shadow); margin: 20px 0;
+            font-family: monospace;
+        }
+
+        /* [8] THEME PICKER */
+        .theme-grid { display: flex; gap: 10px; margin-top: 20px; }
+        .theme-circle { width: 35px; height: 35px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; transition: 0.3s; }
+
+        /* [9] SECTIONS MANAGEMENT */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .nav-item {
+            padding: 15px; margin-bottom: 10px; border-radius: 12px;
+            cursor: pointer; font-weight: 700; transition: 0.3s;
+            display: flex; align-items: center; gap: 12px;
+        }
+
+        .nav-item:hover { background: rgba(0, 210, 255, 0.15); color: var(--primary); }
+        .nav-item.active { background: var(--primary); color: #000; }
+
+        /* [10] TO-DO LIST STYLES */
+        .todo-container { display: flex; flex-direction: column; gap: 15px; }
+        .todo-input-box { display: flex; gap: 10px; }
+        .todo-input-box input {
+            flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--primary);
+            padding: 12px; border-radius: 10px; color: #fff;
+        }
+        .todo-list { list-style: none; }
+        .todo-item {
+            background: rgba(255,255,255,0.05); padding: 12px 15px; border-radius: 12px;
+            margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+            border-right: 4px solid var(--primary); animation: slideUp 0.3s ease;
+        }
+        .todo-item.completed { opacity: 0.5; text-decoration: line-through; border-right-color: #2ed573; }
+        .todo-actions { display: flex; gap: 10px; }
+        .btn-todo { padding: 5px 10px; border-radius: 5px; border: none; cursor: pointer; font-size: 0.8rem; }
+
+        /* [11] UTILITIES */
+        .btn {
+            background: var(--primary); color: #000; padding: 12px 25px;
+            border-radius: 10px; border: none; font-weight: 800; cursor: pointer; transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); }
+
+        textarea {
+            width: 100%; height: 200px; background: rgba(0,0,0,0.4);
+            border: 1px solid var(--primary); border-radius: 15px;
+            color: #fff; padding: 15px; font-size: 1.1rem;
+        }
+
+        footer { text-align: center; padding: 40px; opacity: 0.4; }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-gateway">
+        <div class="prophet-icon" onclick="ignite()">ﷺ</div>
+        <h1 style="font-family: 'Aref Ruqaa'; margin-top: 20px; color: #fff;">اللهم صلِّ وسلم على نبينا محمد</h1>
+        <button class="btn" style="margin-top: 30px;" onclick="ignite()">ادخل مملكتك 🚀</button>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <aside class="sidebar" id="sidebar">
+        <h2 style="color: var(--gold); text-align: center; margin-bottom: 40px;">القائمة 👑</h2>
+        <div class="nav-item active" onclick="navigate('home', this)">🏠 الرئيسية</div>
+        <div class="nav-item" onclick="navigate('todo-page', this)">✅ قائمة الإنجاز</div>
+        <div class="nav-item" onclick="navigate('study', this)">⏲️ وضع التركيز</div>
+        <div class="nav-item" onclick="navigate('schedule', this)">📅 الجدول الصارم</div>
+        <div class="nav-item" onclick="navigate('pinterest', this)">🔥 جدار العظمة</div>
+        <div class="nav-item" onclick="navigate('memo', this)">📝 مفكرتي</div>
+        
+        <div style="margin-top: auto;">
+            <p style="font-size: 0.8rem; opacity: 0.6; margin-bottom: 10px;">اختر ثيمك الأسطوري 🎨</p>
+            <div class="theme-grid">
+                <div class="theme-circle" style="background: #00d2ff;" onclick="changeTheme('cyan')"></div>
+                <div class="theme-circle" style="background: #ff4757;" onclick="changeTheme('red')"></div>
+                <div class="theme-circle" style="background: #2ed573;" onclick="changeTheme('green')"></div>
+                <div class="theme-circle" style="background: #eccc68;" onclick="changeTheme('gold')"></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        
+        <section id="home" class="page active">
+            <div class="glass-card">
+                <h1 style="font-family: 'Aref Ruqaa'; font-size: 2.5rem;">مرحباً بإمبراطور 2026 ⚔️</h1>
+                <p style="font-size: 1.2rem; margin-top: 10px; color: var(--primary);">"لا يهم كم أنت بطيء، ما يهم هو أنك لا تتوقف."</p>
+            </div>
+            
+            <div class="glass-card">
+                <h3>⏳ عداد التحدي (الامتحانات)</h3>
+                <div id="countdown" style="font-size: 1.5rem; color: var(--gold); font-weight: 900; margin-top: 10px;">
+                    جاري حساب الوقت المتبقي للمعركة...
+                </div>
+            </div>
+
+            <div class="glass-card" style="border-right: 5px solid var(--primary);">
+                <h3>ﷺ بركة الوقت</h3>
+                <p>صلي على النبي ﷺ قبل البدء، فبها تُحل العقد وتُيسر الأمور.</p>
+            </div>
+        </section>
+
+        <section id="todo-page" class="page">
+            <div class="glass-card">
+                <h2>✅ قائمة المهام اليومية</h2>
+                <p style="margin-bottom: 20px; opacity: 0.7;">خطط ليومك وسجل انتصاراتك الصغيرة.</p>
+                <div class="todo-container">
+                    <div class="todo-input-box">
+                        <input type="text" id="todo-input" placeholder="أضف مهمة جديدة (مثلاً: حل ص 50)...">
+                        <button class="btn" onclick="addTodo()">أضف</button>
+                    </div>
+                    <ul class="todo-list" id="todo-list">
+                        </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="study" class="page">
+            <div class="glass-card" style="text-align: center;">
+                <h2>⏲️ تقنية البومودورو (25 دقيقة تركيز)</h2>
+                <div class="timer-display" id="timer-val">25:00</div>
+                <div style="display: flex; gap: 15px; justify-content: center;">
+                    <button class="btn" onclick="timer.start()">ابدأ المعركة</button>
+                    <button class="btn" style="background:#444; color:#fff;" onclick="timer.reset()">تصفير</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="schedule" class="page">
+            <div class="glass-card">
+                <h2>📅 مهامك الليلة</h2>
+                <table style="width: 100%; margin-top: 20px; text-align: center; border-collapse: collapse;">
+                    <tr style="color: var(--primary); border-bottom: 2px solid #333;">
+                        <th style="padding: 15px;">المادة</th>
+                        <th>المهمة</th>
+                        <th>الوقت</th>
+                    </tr>
+                    <tr><td style="padding: 15px;">الرياضيات</td><td>حل نماذج المعاصر</td><td>2 س</td></tr>
+                    <tr style="background: rgba(255,255,255,0.02);"><td style="padding: 15px;">إنجليزي</td><td>Unit 7 Vocab</td><td>1.5 س</td></tr>
+                    <tr><td style="padding: 15px;">العلوم</td><td>مراجعة الفيزياء</td><td>2 س</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <section id="pinterest" class="page">
+            <h2 style="margin-bottom: 20px; color: var(--gold);">📸 جدار الإلهام (Pinterest Vibes)</h2>
+            <div class="pin-container">
+                <div class="pin-card">"توقف عن الحلم، ابدأ بالتنفيذ."</div>
+                <div class="pin-card">"التعب مؤقت، لكن فرحة النجاح أبدية."</div>
+                <div class="pin-card">"مستقبلك يُصنع بما تفعله اليوم."</div>
+                <div class="pin-card">"صلي على النبي ﷺ وتوكل على الله."</div>
+                <div class="pin-card">"إمبراطور 2026 لا يعرف الاستسلام."</div>
+                <div class="pin-card">"أنت أقوى من كل الظروف."</div>
+            </div>
+        </section>
+
+        <section id="memo" class="page">
+            <div class="glass-card">
+                <h2>📝 مفكرتي السرية</h2>
+                <p style="margin-bottom: 15px;">اكتب هنا كل إنجازاتك، كلامك محفوظ حتى لو أغلقت الموقع.</p>
+                <textarea id="note-text" placeholder="ماذا فعلت اليوم؟ وماذا ستفعل غداً؟"></textarea>
+                <button class="btn" style="width: 100%; margin-top: 15px;" onclick="saveNotes()">حفظ المذكرات ✅</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>إمبراطورية المتفوقين 2026 | ﷺ</p>
+    </footer>
+
+    <script>
+        /* [1] نظام القائمة والتبديل */
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        function navigate(pageId, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            if(btn) btn.classList.add('active');
+            toggleMenu();
+            window.scrollTo(0,0);
+        }
+
+        function ignite() {
+            document.getElementById('welcome-gateway').style.transform = 'translateY(-100%)';
+            setTimeout(() => { document.getElementById('welcome-gateway').style.display = 'none'; }, 1000);
+        }
+
+        /* [2] نظام الثيمات */
+        function changeTheme(color) {
+            const root = document.documentElement;
+            if(color === 'cyan') root.style.setProperty('--primary', '#00d2ff');
+            if(color === 'red') root.style.setProperty('--primary', '#ff4757');
+            if(color === 'green') root.style.setProperty('--primary', '#2ed573');
+            if(color === 'gold') root.style.setProperty('--primary', '#eccc68');
+        }
+
+        /* [3] نظام المؤقت (Timer) */
+        const timer = {
+            seconds: 1500, interval: null,
+            start: function() {
+                if(this.interval) return;
+                this.interval = setInterval(() => {
+                    this.seconds--; this.updateUI();
+                    if(this.seconds <= 0) this.stop();
+                }, 1000);
+            },
+            stop: function() {
+                clearInterval(this.interval); this.interval = null;
+                alert("انتهى وقت التركيز! صلي على النبي ﷺ");
+            },
+            reset: function() {
+                this.stop(); this.seconds = 1500; this.updateUI();
+            },
+            updateUI: function() {
+                let m = Math.floor(this.seconds / 60);
+                let s = this.seconds % 60;
+                document.getElementById('timer-val').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+            }
+        };
+
+        /* [4] نظام المهام (To-Do List) */
+        let todos = JSON.parse(localStorage.getItem('user_todos')) || [];
+
+        function addTodo() {
+            const input = document.getElementById('todo-input');
+            if(input.value.trim() === "") return;
+            const task = { id: Date.now(), text: input.value, completed: false };
+            todos.push(task);
+            input.value = "";
+            renderTodos();
+        }
+
+        function toggleTodo(id) {
+            todos = todos.map(task => task.id === id ? {...task, completed: !task.completed} : task);
+            renderTodos();
+        }
+
+        function deleteTodo(id) {
+            todos = todos.filter(task => task.id !== id);
+            renderTodos();
+        }
+
+        function renderTodos() {
+            localStorage.setItem('user_todos', JSON.stringify(todos));
+            const list = document.getElementById('todo-list');
+            list.innerHTML = "";
+            todos.forEach(task => {
+                const li = document.createElement('li');
+                li.className = `todo-item ${task.completed ? 'completed' : ''}`;
+                li.innerHTML = `
+                    <span onclick="toggleTodo(${task.id})" style="cursor:pointer">${task.text}</span>
+                    <div class="todo-actions">
+                        <button class="btn-todo" style="background:#2ed573" onclick="toggleTodo(${task.id})">✓</button>
+                        <button class="btn-todo" style="background:#ff4757" onclick="deleteTodo(${task.id})">✕</button>
+                    </div>
+                `;
+                list.appendChild(li);
+            });
+        }
+        renderTodos(); // تشغيل أولي
+
+        /* [5] حفظ الملاحظات */
+        const noteArea = document.getElementById('note-text');
+        noteArea.value = localStorage.getItem('user_memo') || "";
+        function saveNotes() {
+            localStorage.setItem('user_memo', noteArea.value);
+            alert("تم حفظ أحلامك بنجاح!");
+        }
+
+        /* [6] العداد التنازلي */
+        function updateCountdown() {
+            const target = new Date('June 1, 2026 09:00:00').getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('countdown').innerText = `باقي ${days} يوم على بداية معركة امتحانات 2026`;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
